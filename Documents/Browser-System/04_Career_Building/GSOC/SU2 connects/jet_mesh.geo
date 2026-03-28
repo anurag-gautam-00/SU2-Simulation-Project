@@ -1,0 +1,15 @@
+L = 20.0; H = 10.0; R = 0.5; cl = 0.05;
+Point(1) = {0, 0, 0, cl};
+Point(2) = {0, R, 0, cl};
+Point(3) = {0, H, 0, cl*10};
+Point(4) = {L, H, 0, cl*20};
+Point(5) = {L, 0, 0, cl*20};
+Line(1) = {1, 2}; Line(2) = {2, 3}; Line(3) = {3, 4};
+Line(4) = {4, 5}; Line(5) = {5, 1};
+Line Loop(1) = {1, 2, 3, 4, 5};
+Plane Surface(1) = {1};
+Physical Line("inlet") = {1};
+Physical Line("wall") = {2, 3};
+Physical Line("outlet") = {4};
+Physical Line("symmetry") = {5};
+Physical Surface("fluid") = {1};
